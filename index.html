@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABAS DUBE | CS Student at Jimma University</title>
+  <meta name="description" content="Portfolio of ABAS DUBE — 3rd year Computer Science student at Jimma University." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+
+
+  <script>
+    /* ============================================
+   CONFIG — YOUR DETAILS (KEYS ADDED)
+   ============================================ */
+const GITHUB_USERNAME = "abdube1"; 
+
+const EMAILJS_CONFIG = {
+  PUBLIC_KEY: "iFf_Eq5To1Qz0df1P",     // ✅ Your Public Key
+  SERVICE_ID: "service_bp0uxfp",       // ✅ Your Service ID
+  TEMPLATE_ID: "template_0kzy9m7",     // ✅ Your Template ID
+  TO_EMAIL: "dubeabas4@gmail.com",     // ✅ Your Email
+};
+
+if (window.emailjs) {
+  emailjs.init({ publicKey: EMAILJS_CONFIG.PUBLIC_KEY });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---------- 1. PRELOADER ---------- */
+  const preloader = document.getElementById("preloader");
+  window.addEventListener("load", () => {
+    preloader.classList.add("hidden");
+    setTimeout(() => preloader.remove(), 600);
+  });
+
+  /* ---------- 2. DYNAMIC YEAR ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- 3. DARK / LIGHT THEME ---------- */
+  const themeBtn = document.getElementById("themeBtn");
+  const themeIcon = themeBtn.querySelector("i");
+  const root = document.documentElement;
+
+  if (localStorage.getItem("portfolio-theme") === "dark") {
+    root.setAttribute("data-theme", "dark");
+    themeIcon.className = "fa-solid fa-sun";
+  }
+
+  themeBtn.addEventListener("click", () => {
+    const isDark = root.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      root.removeAttribute("data-theme");
+      themeIcon.className = "fa-solid fa-moon";
+      localStorage.setItem("portfolio-theme", "light");
+    } else {
+      root.setAttribute("data-theme", "dark");
+      themeIcon.className = "fa-solid fa-sun";
+      localStorage.setItem("portfolio-theme", "dark");
+    }
+  });
+
+  /* ---------- 4. MOBILE MENU ---------- */
+  const menuBtn = document.getElementById("menuBtn");
+  const menuIcon = menuBtn.querySelector("i");
+  const nav = document.getElementById("nav");
+
+  menuBtn.addEventListener("click", () => {
+    nav.classList.toggle("open");
+    menuIcon.className = nav.classList.contains("open")
+      ? "fa-solid fa-xmark"
+      : "fa-solid fa-bars";
+  });
+
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuIcon.className = "fa-solid fa-bars";
+    });
+  });
+
+  /* ---------- 5. HEADER SCROLL EFFECT ---------- */
+  const header = document.getElementById("header");
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 50);
+  });
+
+  /* ---------- 6. ACTIVE NAV LINK ON SCROLL ---------- */
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  function updateActiveLink() {
+    const scrollPos = window.scrollY + 120;
+    sections.forEach((section) => {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      if (scrollPos >= top && scrollPos < bottom) {
+        const id = section.getAttribute("id");
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+        });
+      }
+    });
+  }
+  window.addEventListener("scroll", updateActiveLink);
+  updateActiveLink();
+
+  /* ---------- 7. TYPING EFFECT ---------- */
+  const typedElement = document.getElementById("typed");
+  const roles = [
+    "3rd Year CS Student",
+    "Front-End Developer",
+    "UI/UX Enthusiast",
+    "Problem Solver",
+  ];
+
+  let roleIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function typeEffect() {
+    const currentRole = roles[roleIndex];
+
+    if (isDeleting) {
+      typedElement.textContent = currentRole.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typedElement.textContent = currentRole.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    let speed = isDeleting ? 50 : 100;
+
+    if (!isDeleting && charIndex === currentRole.length) {
+      speed = 1800; 
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      speed = 400; 
+    }
+
+    setTimeout(typeEffect, speed);
+  }
+  typeEffect();
+
+  /* ---------- 8. SCROLL REVEAL ANIMATION ---------- */
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+  /* ---------- 9. SKILL BAR ANIMATION ---------- */
+  const barObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.width = `${entry.target.dataset.progress}%`;
+          barObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+  document.querySelectorAll(".bar-fill").forEach((bar) => barObserver.observe(bar));
+
+  /* ---------- 10. BACK TO TOP ---------- */
+  const backTop = document.getElementById("backTop");
+  window.addEventListener("scroll", () => {
+    backTop.classList.toggle("show", window.scrollY > 400);
+  });
+  backTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- 11. CONTACT FORM ---------- */
+  const form = document.getElementById("contactForm");
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const subjectInput = document.getElementById("subject");
+  const messageInput = document.getElementById("message");
+  const nameError = document.getElementById("nameError");
+  const emailError = document.getElementById("emailError");
+  const messageError = document.getElementById("messageError");
+  const formStatus = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("submitBtn");
+  const originalBtnHTML = submitBtn.innerHTML;
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function clearErrors() {
+    [nameInput, emailInput, messageInput].forEach((i) => i.classList.remove("invalid"));
+    nameError.textContent = "";
+    emailError.textContent = "";
+    messageError.textContent = "";
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+  }
+
+  function showStatus(type, message, icon) {
+    formStatus.className = `form-status show ${type}`;
+    formStatus.innerHTML = `<i class="${icon}"></i> ${message}`;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    let isValid = true;
+
+    if (nameInput.value.trim() === "") {
+      nameError.textContent = "Please enter your name.";
+      nameInput.classList.add("invalid");
+      isValid = false;
+    }
+
+    if (!emailRegex.test(emailInput.value.trim())) {
+      emailError.textContent = "Please enter a valid email address.";
+      emailInput.classList.add("invalid");
+      isValid = false;
+    }
+
+    if (messageInput.value.trim().length < 10) {
+      messageError.textContent = "Message must be at least 10 characters.";
+      messageInput.classList.add("invalid");
+      isValid = false;
+    }
+
+    if (!isValid) return;
+
+    // Check if EmailJS is configured (this is now successfully bypassed)
+    if (
+      EMAILJS_CONFIG.PUBLIC_KEY === "YOUR_PUBLIC_KEY" ||
+      EMAILJS_CONFIG.SERVICE_ID === "YOUR_SERVICE_ID" ||
+      EMAILJS_CONFIG.TEMPLATE_ID === "YOUR_TEMPLATE_ID"
+    ) {
+      showStatus("error", "Form not configured yet. Add your EmailJS keys in abas.js.", "fa-solid fa-triangle-exclamation");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+    showStatus("sending", "Sending your message...", "fa-solid fa-paper-plane");
+
+    try {
+      await emailjs.send(
+        EMAILJS_CONFIG.SERVICE_ID,
+        EMAILJS_CONFIG.TEMPLATE_ID,
+        {
+          from_name: nameInput.value.trim(),
+          from_email: emailInput.value.trim(),
+          subject: subjectInput.value.trim() || "Portfolio Contact",
+          message: messageInput.value.trim(),
+          to_email: EMAILJS_CONFIG.TO_EMAIL,
+        }
+      );
+      showStatus("success", "Message sent successfully! I'll get back to you soon.", "fa-solid fa-circle-check");
+      form.reset();
+    } catch (error) {
+      console.error("EmailJS error:", error);
+      showStatus("error", "Something went wrong. Please try again or email me directly.", "fa-solid fa-circle-xmark");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHTML;
+    }
+  });
+
+  [nameInput, emailInput, messageInput].forEach((input) => {
+    input.addEventListener("input", () => input.classList.remove("invalid"));
+  });
+
+  /* ---------- 12. CV / RESUME PDF DOWNLOAD ---------- */
+  (function initCvDownload() {
+    const btn = document.getElementById("downloadCvBtn");
+    const cv = document.getElementById("cvTemplate");
+    if (!btn || !cv) return;
+
+    btn.addEventListener("click", async () => {
+      if (typeof html2pdf === "undefined") {
+        alert("PDF library still loading. Try again in a moment.");
+        return;
+      }
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+
+      try {
+        await html2pdf()
+          .set({
+            margin: 0,
+            filename: "ABAS-DUBE-CV.pdf",
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: { scale: 3, useCORS: true },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          })
+          .from(cv)
+          .save();
+      } catch (err) {
+        console.error(err);
+        alert("Could not generate PDF. Try again.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
+      }
+    });
+  })();
+
+  /* ---------- 13. GITHUB WIDGETS (with fallback) ---------- */
+  (function initGitHub() {
+    const statsEl = document.getElementById("githubStats");
+    const langsEl = document.getElementById("githubLangs");
+
+    if (!GITHUB_USERNAME || GITHUB_USERNAME === "yourusername") return;
+
+    function loadImage(img, url) {
+      if (!img) return;
+      const testImg = new Image();
+      testImg.onload = () => {
+        img.src = url;
+        img.classList.add("loaded");
+      };
+      testImg.onerror = () => {
+        console.warn(`GitHub widget failed to load: ${url}`);
+      };
+      testImg.src = url;
+    }
+
+    function update() {
+      const theme = document.documentElement.getAttribute("data-theme") === "dark"
+        ? "dark"
+        : "light";
+      const u = encodeURIComponent(GITHUB_USERNAME);
+
+      [statsEl, langsEl].forEach((img) => {
+        if (img) img.classList.remove("loaded");
+      });
+
+      loadImage(
+        statsEl,
+        `https://github-readme-stats.vercel.app/api?username=${u}&show_icons=true&theme=${theme}&hide_border=true&count_private=true`
+      );
+
+      loadImage(
+        langsEl,
+        `https://github-readme-stats.vercel.app/api/top-langs/?username=${u}&layout=compact&theme=${theme}&hide_border=true&langs_count=8`
+      );
+    }
+
+    update();
+
+    new MutationObserver(update).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  })();
+
+  /* ---------- 14. BLOG ---------- */
+  (function initBlog() {
+    const grid = document.getElementById("blogGrid");
+    const modal = document.getElementById("blogModal");
+    const modalBody = document.getElementById("modalBody");
+    if (!grid || !modal || !modalBody) return;
+
+    const blogPosts = [
+      {
+        id: 1,
+        title: "Why I Chose Computer Science",
+        date: "Nov 15, 2024",
+        category: "Personal",
+        icon: "fa-solid fa-graduation-cap",
+        excerpt: "My journey into CS and what keeps me motivated every day.",
+        content: `
+          <p>Choosing Computer Science wasn't obvious for me. Growing up in Jimma, I was always curious about how things worked.</p>
+          <p>When I first wrote "Hello, World!" in C++, I felt like I discovered a superpower.</p>
+          <h3>What motivates me</h3>
+          <p>Beyond the code, what keeps me going is the impact. Websites and apps can solve real problems.</p>
+          <p>At Jimma University, every course adds a new tool to my toolbox.</p>
+        `,
+      },
+      {
+        id: 2,
+        title: "Learning JavaScript in 2024",
+        date: "Oct 28, 2024",
+        category: "Tutorial",
+        icon: "fa-brands fa-js",
+        excerpt: "How I went from zero to building real projects with JavaScript.",
+        content: `
+          <p>Here's the roadmap I followed to learn JavaScript.</p>
+          <h3>Phase 1: Fundamentals</h3>
+          <ul>
+            <li>Variables, data types, operators</li>
+            <li>Functions, scope, closures</li>
+            <li>Arrays and objects</li>
+            <li>DOM manipulation</li>
+          </ul>
+          <h3>Phase 2: Practice projects</h3>
+          <ul>
+            <li>To-do list</li>
+            <li>Weather app with API</li>
+            <li>Quiz game</li>
+          </ul>
+          <h3>Phase 3: Modern JavaScript</h3>
+          <p>ES6+, async/await, Fetch API, modules, then React.</p>
+        `,
+      },
+      {
+        id: 3,
+        title: "Building My First Portfolio",
+        date: "Oct 10, 2024",
+        category: "Project",
+        icon: "fa-solid fa-laptop-code",
+        excerpt: "What I learned designing and coding my personal portfolio.",
+        content: `
+          <p>Every developer needs a portfolio. Here's how I built mine.</p>
+          <h3>Design first</h3>
+          <p>I started with a wireframe in Figma. Sketching saved hours of refactoring later.</p>
+          <h3>Mobile-first CSS</h3>
+          <p>Starting with small screens made responsive design easier.</p>
+          <h3>Accessibility matters</h3>
+          <p>Alt text, semantic HTML, keyboard navigation.</p>
+          <p>The biggest lesson: done is better than perfect.</p>
+        `,
+      },
+      {
+        id: 4,
+        title: "Understanding Data Structures",
+        date: "Sep 22, 2024",
+        category: "Computer Science",
+        icon: "fa-solid fa-sitemap",
+        excerpt: "A beginner-friendly look at arrays, linked lists, stacks and trees.",
+        content: `
+          <p>Data structures are the foundation of CS.</p>
+          <h3>Arrays</h3>
+          <p>Fast access by index (O(1)), slow insert/delete in the middle (O(n)).</p>
+          <h3>Linked Lists</h3>
+          <p>Great for frequent insert/delete, no random access.</p>
+          <h3>Stacks and Queues</h3>
+          <p>LIFO and FIFO structures used for undo systems, task scheduling, and BFS.</p>
+          <h3>Trees</h3>
+          <p>Hierarchical structures. BSTs give O(log n) search. Used in file systems and databases.</p>
+        `,
+      },
+      {
+        id: 5,
+        title: "My Internship Hunt",
+        date: "Sep 5, 2024",
+        category: "Career",
+        icon: "fa-solid fa-briefcase",
+        excerpt: "What I learned applying for tech internships as a CS student.",
+        content: `
+          <p>Applying for internships as a student can feel overwhelming.</p>
+          <h3>Start early</h3>
+          <p>Don't wait until you graduate. Apply during 2nd or 3rd year.</p>
+          <h3>Build a portfolio</h3>
+          <p>Recruiters want proof, not claims. Two or three solid GitHub projects say more than a list of courses.</p>
+          <h3>Tailor your CV</h3>
+          <p>One generic CV for every application doesn't work.</p>
+          <h3>Network</h3>
+          <p>LinkedIn, Telegram groups, university clubs — opportunities come from people you know.</p>
+        `,
+      },
+      {
+        id: 6,
+        title: "Responsive Design: Mobile-First",
+        date: "Aug 18, 2024",
+        category: "Tutorial",
+        icon: "fa-solid fa-mobile-screen",
+        excerpt: "Why mobile-first design makes your CSS cleaner and users happier.",
+        content: `
+          <p>Mobile-first design means writing CSS for small screens first.</p>
+          <h3>Why mobile-first?</h3>
+          <ul>
+            <li>Most traffic is mobile</li>
+            <li>Forces you to prioritize content</li>
+            <li>Lighter base CSS</li>
+            <li>Easier to scale up than down</li>
+          </ul>
+          <h3>Tips</h3>
+          <p>Use <code>min-width</code>, not <code>max-width</code>. Test on a real phone.</p>
+        `,
+      },
+    ];
+
+    grid.innerHTML = blogPosts
+      .map(
+        (post) => `
+        <article class="blog-card" data-post-id="${post.id}">
+          <div class="blog-thumb"><i class="${post.icon}"></i></div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span class="blog-category">${post.category}</span>
+              <span class="blog-date">${post.date}</span>
+            </div>
+            <h3>${post.title}</h3>
+            <p>${post.excerpt}</p>
+            <button class="blog-read-btn" type="button">
+              Read More <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+
+    function openPost(id) {
+      const post = blogPosts.find((p) => p.id === id);
+      if (!post) return;
+      modalBody.innerHTML = `
+        <div class="modal-meta">
+          <span class="blog-category">${post.category}</span>
+          <span class="blog-date">${post.date}</span>
+        </div>
+        <h2>${post.title}</h2>
+        ${post.content}
+      `;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePost() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    grid.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-post-id]");
+      if (card) openPost(parseInt(card.dataset.postId, 10));
+    });
+
+    modal.querySelectorAll("[data-close]").forEach((el) =>
+      el.addEventListener("click", closePost)
+    );
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closePost();
+    });
+  })();
+
+});
+  </script>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <i class="fa-solid fa-code"></i> ABAS<span>DUBE</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#github" class="nav-link">GitHub</a></li>
+          <li><a href="#experience" class="nav-link">Education</a></li>
+          <li><a href="#blog" class="nav-link">Blog</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-container">
+      <div class="hero-text reveal">
+        <span class="hero-badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+          3rd Year CS Student @ Jimma University
+        </span>
+        <h1>Hi, I'm <span class="highlight">ABAS DUBE</span></h1>
+        <h2 class="hero-role">
+          I'm a <span class="typed" id="typed"></span><span class="cursor">|</span>
+        </h2>
+        <p class="hero-desc">
+          A 3rd year Computer Science student at Jimma University passionate about building
+          clean, responsive and user-friendly websites.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-briefcase"></i> View My Work
+          </a>
+          <button type="button" id="downloadCvBtn" class="btn btn-outline">
+            <i class="fa-solid fa-download"></i> Download CV
+          </button>
+        </div>
+
+        <!-- SOCIALS -->
+        <div class="socials">
+          <a href="https://github.com/abdube1" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://linkedin.com/in/abas-dube-997909438" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://t.me/adex_25d" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+            <i class="fa-brands fa-telegram"></i>
+          </a>
+          <a href="https://www.facebook.com/abas.dube.2025" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="hhttps://www.instagram.com/adex1.ab?fqnt=Y2N1eWViZmR3Ynkz" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/251946071444?s=t" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="https://www.tiktok.com/@adex1.ab?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="https://youtube.com/@abasdube-zh6de?si=rliwaP8X_2441owb" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-card">
+          <i class="fa-solid fa-laptop-code"></i>
+          <p>Clean Code • Modern Design</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-subtitle">Get to know me</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-img-wrap">
+            <div class="about-img">
+              <!-- IMAGE HERE -->
+              <img src="abas.jpg" alt="ABAS DUBE"
+                   onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=ABAS+DUBE&size=400&background=6c63ff&color=fff&bold=true';" />
+            </div>
+            <div class="about-badge">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>3rd Year CS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <h3>Computer Science Student &amp; Front-End Developer</h3>
+          <p>
+            I'm a 3rd year Computer Science student at <strong>Jimma University</strong>,
+            passionate about web development and design. I focus on writing clean,
+            maintainable code and creating interfaces that are both beautiful and easy to use.
+          </p>
+          <p>
+            Alongside my studies, I build projects to sharpen my skills and stay current with
+            modern web technologies.
+          </p>
+
+          <ul class="about-info">
+            <li><i class="fa-solid fa-user"></i> <strong>Name:</strong> ABAS DUBE</li>
+            <li><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> dubeabas4@gmail.com</li>
+            <li><i class="fa-solid fa-location-dot"></i> <strong>Location:</strong> Jimma, Ethiopia</li>
+            <li><i class="fa-solid fa-graduation-cap"></i> <strong>University:</strong> Jimma University</li>
+            <li><i class="fa-solid fa-book-open"></i> <strong>Year:</strong> 3rd Year CS</li>
+            <li><i class="fa-solid fa-circle-check"></i> <strong>Status:</strong> Open to internships</li>
+          </ul>
+
+          <div class="stats">
+            <div class="stat"><h4>3rd</h4><p>Year CS Student</p></div>
+            <div class="stat"><h4>10+</h4><p>Projects Built</p></div>
+            <div class="stat"><h4>2+</h4><p>Years Coding</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-subtitle">What I know</span>
+        <h2 class="section-title">My Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <i class="fa-brands fa-html5" style="color:#e34f26"></i>
+            <span>HTML5</span><span class="skill-percent">95%</span>
+          </div>
+          <div class="bar"><div class="bar-fill" data-progress="95"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <i class="fa-brands fa-css3-alt" style="color:#1572b6"></i>
+            <span>CSS3</span><span class="skill-percent">90%</span>
+          </div>
+          <div class="bar"><div class="bar-fill" data-progress="90"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <i class="fa-brands fa-js" style="color:#f7df1e"></i>
+            <span>JavaScript</span><span class="skill-percent">85%</span>
+          </div>
+          <div class="bar"><div class="bar-fill" data-progress="85"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <i class="fa-brands fa-java" style="color:#f89820"></i>
+            <span>Java</span><span class="skill-percent">80%</span>
+          </div>
+          <div class="bar"><div class="bar-fill" data-progress="80"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <i class="fa-brands fa-python" style="color:#3776ab"></i>
+            <span>Python</span><span class="skill-percent">75%</span>
+          </div>
+          <div class="bar"><div class="bar-fill" data-progress="75"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <i class="fa-brands fa-git-alt" style="color:#f1502f"></i>
+            <span>Git &amp; GitHub</span><span class="skill-percent">85%</span>
+          </div>
+          <div class="bar"><div class="bar-fill" data-progress="85"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-subtitle">Recent work</span>
+        <h2 class="section-title">My Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-img"><i class="fa-solid fa-cart-shopping"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>React</span><span>CSS</span></div>
+            <h3>E-Commerce Store</h3>
+            <p>A modern shopping app with cart, search and checkout flow.</p>
+            <div class="project-links">
+              <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+              <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img"><i class="fa-solid fa-list-check"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>JavaScript</span></div>
+            <h3>Task Manager</h3>
+            <p>A productivity app to add, edit and track daily tasks.</p>
+            <div class="project-links">
+              <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+              <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img"><i class="fa-solid fa-book"></i></div>
+          <div class="project-body">
+            <div class="project-tags"><span>Java</span><span>MySQL</span></div>
+            <h3>Library Management System</h3>
+            <p>Desktop app to manage books, members and borrowing records.</p>
+            <div class="project-links">
+              <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GITHUB -->
+  <section class="section github" id="github">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-subtitle">Open source</span>
+        <h2 class="section-title">GitHub Activity</h2>
+      </div>
+      <div class="github-grid">
+        <div class="github-card reveal">
+          <img id="githubStats" alt="GitHub stats" loading="lazy" />
+          <div class="github-placeholder">
+            <i class="fa-brands fa-github"></i>
+            <p>GitHub stats</p>
+          </div>
+        </div>
+        <div class="github-card reveal">
+          <img id="githubLangs" alt="Top languages" loading="lazy" />
+          <div class="github-placeholder">
+            <i class="fa-brands fa-github"></i>
+            <p>Top languages</p>
+          </div>
+        </div>
+      </div>
+      <div class="github-cta reveal">
+        <a href="https://github.com/abdube1" target="_blank" rel="noopener" class="btn btn-outline">
+          <i class="fa-brands fa-github"></i> Visit My GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-subtitle">My journey</span>
+        <h2 class="section-title">Education &amp; Experience</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2025 — Present</span>
+            <h3>BSc in Computer Science</h3>
+            <h4>Jimma University</h4>
+            <p>Currently in my 3rd year studying software engineering, data structures, web technologies, databases and algorithms.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"><i class="fa-solid fa-laptop-code"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2026 — Present</span>
+            <h3>Freelance Web Developer</h3>
+            <h4>Self-Employed</h4>
+            <p>Building websites for small businesses and student projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section blog" id="blog">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-subtitle">Thoughts &amp; tutorials</span>
+        <h2 class="section-title">Blog</h2>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-subtitle">Say hello</span>
+        <h2 class="section-title">Contact Me</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Let's work together</h3>
+          <p>Have a project in mind or just want to say hi? Send me a message.</p>
+
+          <a class="info-card" href="mailto:dubeabas4@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+            <div><h4>Email</h4><p>dubeabas4@gmail.com</p></div>
+          </a>
+
+          <a class="info-card" href="tel:+251946071444">
+            <i class="fa-solid fa-phone"></i>
+            <div><h4>Phone</h4><p>+251 946 071 444</p></div>
+          </a>
+
+          <a class="info-card" href="https://wa.me/251946071444?s=t" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div><h4>WhatsApp</h4><p>Chat on WhatsApp</p></div>
+          </a>
+
+          <div class="info-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <div><h4>Location</h4><p>Jimma, Ethiopia</p></div>
+          </div>
+
+          <div class="contact-socials">
+            <a href="https://github.com/abdube1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com/in/abas-dube-997909438" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://t.me/adex_25d" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://www.facebook.com/abas.dube.2025" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/adex1.ab?fqnt=Y2N1eWViZmR3Ynkz" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/251946071444?s=t" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/@adex1.ab?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://youtube.com/@abasdube-zh6de?si=rliwaP8X_2441owb" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" />
+            <small class="error" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" />
+            <small class="error" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Project inquiry" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..."></textarea>
+            <small class="error" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo"><i class="fa-solid fa-code"></i> ABAS<span>DUBE</span></a>
+      <p>© <span id="year"></span> ABAS DUBE — CS Student at Jimma University.</p>
+      <div class="footer-socials">
+        <a href="https://github.com/abdube1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/abas-dube-997909438" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://t.me/adex_25d" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://www.facebook.com/abas.dube.2025" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/adex1.ab?fqnt=Y2N1eWViZmR3Ynkz" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/251946071444?s=t" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.tiktok.com/@adex1.ab?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://youtube.com/@abasdube-zh6de?si=rliwaP8X_2441owb" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- HIDDEN CV TEMPLATE -->
+  <div id="cvTemplate" class="cv-offscreen" aria-hidden="true">
+    <div class="cv-page">
+      <header class="cv-header">
+        <h1>ABAS DUBE</h1>
+        <p class="cv-role">Computer Science Student | Front-End Developer</p>
+        <p class="cv-contact">
+          dubeabas4@gmail.com • +251 946 071 444 • Jimma, Ethiopia
+        </p>
+      </header>
+
+      <section class="cv-section">
+        <h2 class="cv-h2">Summary</h2>
+        <p>3rd year Computer Science student at Jimma University passionate about front-end development and UI/UX design.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-h2">Education</h2>
+        <div class="cv-item">
+          <div class="cv-item-head">
+            <h3>BSc in Computer Science</h3>
+            <span class="cv-date">2026 — Present</span>
+          </div>
+          <p class="cv-sub">Jimma University — 3rd Year</p>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-h2">Skills</h2>
+        <ul class="cv-skills">
+          <li><strong>Languages:</strong> HTML5, CSS3, JavaScript, Java, Python</li>
+          <li><strong>Frameworks:</strong> React, Bootstrap, Tailwind CSS</li>
+          <li><strong>Tools:</strong> Git, GitHub, Figma, VS Code</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-h2">Languages</h2>
+        <ul class="cv-skills">
+          <li><strong>Amharic:</strong> Native</li>
+          <li><strong>English:</strong> Fluent</li>
+          <li><strong>Afaan Oromo:</strong> Conversational</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- BLOG MODAL -->
+  <div class="modal" id="blogModal" aria-hidden="true">
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js"></script><style>
+  /* ===== VARIABLES ===== */
+:root {
+  --primary: #6c63ff;
+  --primary-dark: #574fd6;
+  --secondary: #ff6584;
+  --bg: #ffffff;
+  --bg-alt: #f7f7fb;
+  --text: #1f1f2e;
+  --text-light: #6b6b80;
+  --card: #ffffff;
+  --border: #e6e6f0;
+  --shadow: 0 10px 30px rgba(0,0,0,0.06);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.1);
+  --radius: 16px;
+  --max-width: 1140px;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f1a;
+  --bg-alt: #161625;
+  --text: #f0f0f5;
+  --text-light: #a0a0b8;
+  --card: #1b1b2e;
+  --border: #2a2a40;
+  --shadow: 0 10px 30px rgba(0,0,0,0.4);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* ===== RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+
+/* ===== PRELOADER ===== */
+.preloader { position: fixed; inset: 0; background: var(--bg); display: grid; place-items: center; z-index: 9999; transition: opacity 0.5s, visibility 0.5s; }
+.preloader.hidden { opacity: 0; visibility: hidden; }
+.loader { width: 50px; height: 50px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== HEADER ===== */
+.header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: transparent; transition: background 0.3s, box-shadow 0.3s; }
+.header.scrolled { background: var(--bg); box-shadow: var(--shadow); }
+.nav-container { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.logo { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 0.4rem; }
+.logo i { color: var(--primary); }
+.logo span { color: var(--primary); }
+
+.nav-list { display: flex; gap: 1.5rem; }
+.nav-link { position: relative; font-weight: 500; font-size: 0.9rem; color: var(--text-light); transition: color 0.3s; }
+.nav-link::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: var(--primary); transition: width 0.3s; }
+.nav-link:hover, .nav-link.active { color: var(--primary); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+.nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+.icon-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 1rem; transition: all 0.3s; }
+.icon-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.menu-btn { display: none; }
+
+/* ===== BUTTONS ===== */
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.7rem; border-radius: 50px; font-weight: 600; font-size: 0.95rem; border: 2px solid transparent; cursor: pointer; transition: all 0.3s; font-family: inherit; }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(108,99,255,0.35); }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); }
+.btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+.btn-outline { border-color: var(--primary); color: var(--primary); background: transparent; }
+.btn-outline:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
+
+/* ===== HERO ===== */
+.hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 120px 0 80px; background: radial-gradient(circle at 20% 20%, rgba(108,99,255,0.12), transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,101,132,0.12), transparent 50%); }
+.hero-container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--card); border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 500; color: var(--text-light); margin-bottom: 1.2rem; }
+.hero-badge i { color: #22c55e; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.2; margin-bottom: 0.5rem; }
+.highlight { color: var(--primary); }
+.hero-role { font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 600; color: var(--text-light); margin-bottom: 1.2rem; min-height: 2.4rem; }
+.typed { color: var(--primary); }
+.cursor { color: var(--primary); animation: blink 0.9s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero-desc { color: var(--text-light); max-width: 520px; margin-bottom: 2rem; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+
+.hero-visual { display: flex; justify-content: center; }
+.hero-card { width: 300px; height: 300px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: grid; place-items: center; text-align: center; color: #fff; padding: 2rem; animation: morph 8s ease-in-out infinite; box-shadow: var(--shadow-lg); }
+.hero-card i { font-size: 4.5rem; margin-bottom: 1rem; }
+.hero-card p { font-weight: 500; font-size: 0.95rem; }
+@keyframes morph { 0%,100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; } 50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; } }
+
+/* ===== SOCIALS ===== */
+.socials { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.socials a { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); display: grid; place-items: center; font-size: 1rem; transition: all 0.3s; }
+.socials a:hover { background: var(--primary); color: #fff; transform: translateY(-4px); border-color: var(--primary); }
+.socials a[aria-label="Facebook"]:hover, .contact-socials a[aria-label="Facebook"]:hover { background: #1877f2; border-color: #1877f2; }
+.socials a[aria-label="Instagram"]:hover, .contact-socials a[aria-label="Instagram"]:hover { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); border-color: #dc2743; }
+.socials a[aria-label="WhatsApp"]:hover, .contact-socials a[aria-label="WhatsApp"]:hover { background: #25d366; border-color: #25d366; }
+.socials a[aria-label="TikTok"]:hover, .contact-socials a[aria-label="TikTok"]:hover { background: #000000; border-color: #000000; }
+.socials a[aria-label="YouTube"]:hover, .contact-socials a[aria-label="YouTube"]:hover { background: #ff0000; border-color: #ff0000; }
+.socials a[aria-label="Telegram"]:hover, .contact-socials a[aria-label="Telegram"]:hover { background: #0088cc; border-color: #0088cc; }
+.socials a[aria-label="LinkedIn"]:hover, .contact-socials a[aria-label="LinkedIn"]:hover { background: #0a66c2; border-color: #0a66c2; }
+.socials a[aria-label="GitHub"]:hover, .contact-socials a[aria-label="GitHub"]:hover { background: #333; border-color: #333; }
+
+/* ===== SECTIONS ===== */
+.section { padding: 6rem 0; }
+.section:nth-of-type(even) { background: var(--bg-alt); }
+.section-head { text-align: center; margin-bottom: 3.5rem; }
+.section-subtitle { display: inline-block; color: var(--primary); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; }
+.section-title { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; position: relative; display: inline-block; }
+.section-title::after { content: ""; display: block; width: 60px; height: 4px; background: var(--primary); border-radius: 4px; margin: 0.75rem auto 0; }
+
+/* ===== ABOUT (FIXED IMAGE) ===== */
+.about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3.5rem; align-items: center; }
+.about-img-wrap { position: relative; max-width: 350px; margin: 0 auto; }
+.about-img { aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 6px; box-shadow: var(--shadow-lg); transition: transform 0.3s; }
+.about-img:hover { transform: scale(1.02); }
+.about-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid var(--bg); }
+.about-text h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+.about-text > p { color: var(--text-light); margin-bottom: 1rem; }
+.about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.5rem 0; font-size: 0.9rem; }
+.about-info i { color: var(--primary); width: 18px; margin-right: 0.4rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.stat { text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 0.5rem; }
+.stat h4 { font-size: 1.8rem; color: var(--primary); }
+.stat p { font-size: 0.8rem; color: var(--text-light); }
+
+/* ===== SKILLS ===== */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.skill-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; box-shadow: var(--shadow); }
+.skill-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; font-weight: 600; }
+.skill-head i { font-size: 1.5rem; }
+.skill-percent { margin-left: auto; color: var(--primary); font-size: 0.85rem; }
+.bar { height: 8px; background: var(--bg-alt); border-radius: 50px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; border-radius: 50px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 1.5s ease-in-out; }
+
+/* ===== PROJECTS ===== */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.project-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s, box-shadow 0.3s; }
+.project-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.project-img { height: 170px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: grid; place-items: center; color: #fff; font-size: 3rem; overflow: hidden; }
+.project-body { padding: 1.5rem; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.project-tags span { font-size: 0.72rem; background: rgba(108,99,255,0.12); color: var(--primary); padding: 0.2rem 0.7rem; border-radius: 50px; font-weight: 600; }
+.project-body h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
+.project-body p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem; }
+.project-links { display: flex; gap: 1.2rem; font-size: 0.88rem; font-weight: 600; }
+.project-links a { color: var(--primary); display: inline-flex; align-items: center; gap: 0.35rem; transition: gap 0.3s; }
+.project-links a:hover { gap: 0.7rem; }
+
+/* ===== GITHUB ===== */
+.github-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.github-card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; justify-content: center; align-items: center; min-height: 190px; overflow: hidden; }
+.github-card img { max-width: 100%; height: auto; display: block; opacity: 0; transition: opacity 0.3s; }
+.github-card img.loaded { opacity: 1; }
+.github-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; color: var(--text-light); background: var(--card); border-radius: var(--radius); }
+.github-placeholder i { font-size: 2.5rem; color: var(--primary); opacity: 0.6; }
+.github-placeholder p { font-size: 0.85rem; font-weight: 500; }
+.github-card img.loaded + .github-placeholder { display: none; }
+.github-cta { text-align: center; margin-top: 2rem; }
+
+/* ===== TIMELINE ===== */
+.timeline { position: relative; max-width: 780px; margin: 0 auto; padding-left: 2rem; }
+.timeline::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-item { position: relative; padding-bottom: 2.5rem; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot { position: absolute; left: -2rem; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 0.95rem; box-shadow: 0 0 0 6px var(--bg-alt); }
+.timeline-content { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-left: 1.5rem; box-shadow: var(--shadow); }
+.timeline-date { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--primary); background: rgba(108,99,255,0.12); padding: 0.2rem 0.8rem; border-radius: 50px; margin-bottom: 0.6rem; }
+.timeline-content h3 { font-size: 1.1rem; }
+.timeline-content h4 { font-size: 0.9rem; color: var(--text-light); font-weight: 500; margin-bottom: 0.6rem; }
+.timeline-content p { font-size: 0.9rem; color: var(--text-light); }
+
+/* ===== BLOG ===== */
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
+.blog-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; cursor: pointer; }
+.blog-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.blog-thumb { height: 140px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: grid; place-items: center; color: #fff; font-size: 2.6rem; }
+.blog-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
+.blog-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; margin-bottom: 0.7rem; gap: 0.5rem; }
+.blog-category { background: rgba(108,99,255,0.12); color: var(--primary); padding: 0.15rem 0.7rem; border-radius: 50px; font-weight: 600; }
+.blog-date { color: var(--text-light); }
+.blog-body h3 { font-size: 1.08rem; margin-bottom: 0.5rem; line-height: 1.35; }
+.blog-body p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.1rem; flex: 1; }
+.blog-read-btn { background: none; border: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 0.4rem; font-family: inherit; transition: gap 0.3s; align-self: flex-start; }
+.blog-read-btn:hover { gap: 0.75rem; }
+
+/* ===== MODAL ===== */
+.modal { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+.modal.open { display: flex; }
+.modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+.modal-content { position: relative; background: var(--card); color: var(--text); border-radius: var(--radius); max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem 2rem 2rem; box-shadow: var(--shadow-lg); z-index: 1; }
+.modal-close { position: absolute; top: 1rem; right: 1rem; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 1rem; z-index: 2; }
+.modal-close:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.modal-body h2 { font-size: 1.6rem; margin-bottom: 0.5rem; padding-right: 2.5rem; line-height: 1.3; }
+.modal-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; font-size: 0.85rem; flex-wrap: wrap; }
+.modal-body h3 { margin: 1.5rem 0 0.6rem; font-size: 1.15rem; color: var(--primary); }
+.modal-body p { margin-bottom: 1rem; color: var(--text-light); line-height: 1.8; }
+.modal-body ul { padding-left: 1.4rem; margin-bottom: 1rem; list-style: disc; }
+.modal-body li { color: var(--text-light); margin-bottom: 0.4rem; }
+.modal-body code { background: var(--bg-alt); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+
+/* ===== CONTACT ===== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+.contact-info h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+.contact-info > p { color: var(--text-light); margin-bottom: 2rem; }
+.info-card { display: flex; align-items: center; gap: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1rem; transition: all 0.3s; }
+.info-card:hover { border-color: var(--primary); transform: translateX(6px); }
+.info-card i { width: 44px; height: 44px; border-radius: 50%; background: rgba(108,99,255,0.12); color: var(--primary); display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
+.info-card h4 { font-size: 0.9rem; }
+.info-card p { font-size: 0.88rem; color: var(--text-light); }
+
+.contact-form { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; }
+.form-group input, .form-group textarea { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.92rem; outline: none; transition: border-color 0.3s, box-shadow 0.3s; resize: vertical; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(108,99,255,0.15); }
+.form-group input.invalid, .form-group textarea.invalid { border-color: #ef4444; }
+.error { display: block; color: #ef4444; font-size: 0.78rem; margin-top: 0.3rem; min-height: 1em; }
+
+.form-status { display: none; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.9rem; font-weight: 500; padding: 0.7rem 1rem; border-radius: 10px; }
+.form-status.show { display: flex; }
+.form-status.sending { color: var(--primary); background: rgba(108,99,255,0.1); }
+.form-status.success { color: #22c55e; background: rgba(34,197,94,0.12); }
+.form-status.error   { color: #ef4444; background: rgba(239,68,68,0.12); }
+
+.contact-socials { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.contact-socials a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); display: grid; place-items: center; font-size: 0.95rem; transition: all 0.3s; }
+.contact-socials a:hover { background: var(--primary); color: #fff; border-color: var(--primary); transform: translateY(-3px); }
+
+/* ===== FOOTER ===== */
+.footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding: 2.5rem 0; }
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.footer p { color: var(--text-light); font-size: 0.88rem; }
+.footer-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.5rem; }
+.footer-socials a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); display: grid; place-items: center; font-size: 0.85rem; transition: all 0.3s; }
+.footer-socials a:hover { background: var(--primary); color: #fff; border-color: var(--primary); transform: translateY(-3px); }
+
+/* ===== BACK TO TOP ===== */
+.back-top { position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.3s; box-shadow: 0 8px 20px rgba(108,99,255,0.4); z-index: 900; }
+.back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-top:hover { background: var(--primary-dark); }
+
+/* ===== REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* ===== CV TEMPLATE ===== */
+.cv-offscreen { position: fixed; left: -10000px; top: 0; width: 210mm; min-height: 297mm; background: #ffffff; color: #1a1a1a; padding: 15mm; font-family: "Poppins", system-ui, sans-serif; font-size: 11px; line-height: 1.55; z-index: -1; }
+.cv-page { width: 100%; }
+.cv-header { text-align: center; border-bottom: 2px solid #6c63ff; padding-bottom: 10px; margin-bottom: 14px; }
+.cv-header h1 { font-size: 22px; color: #1a1a1a; margin-bottom: 4px; }
+.cv-role { color: #6c63ff; font-weight: 600; font-size: 12px; margin-bottom: 6px; }
+.cv-contact { font-size: 10px; color: #555; }
+.cv-section { margin-bottom: 13px; }
+.cv-h2 { font-size: 12.5px; color: #6c63ff; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #ddd; padding-bottom: 3px; margin-bottom: 7px; }
+.cv-item { margin-bottom: 9px; }
+.cv-item-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+.cv-item-head h3 { font-size: 11.5px; color: #1a1a1a; }
+.cv-date { font-size: 10px; color: #666; font-weight: 500; }
+.cv-sub { color: #6c63ff; font-size: 10.5px; font-weight: 500; margin-bottom: 3px; }
+.cv-skills { list-style: none; padding: 0; margin: 0; }
+.cv-skills li { margin-bottom: 4px; font-size: 10.5px; color: #333; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+  .hero-container { grid-template-columns: 1fr; text-align: center; }
+  .hero-desc { margin-inline: auto; }
+  .hero-buttons, .socials { justify-content: center; }
+  .hero-visual { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-img-wrap { max-width: 300px; margin: 0 auto 2rem auto; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .github-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .menu-btn { display: grid; }
+  .nav { position: fixed; top: 76px; left: 0; width: 100%; background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .nav.open { max-height: 500px; }
+  .nav-list { flex-direction: column; gap: 0; padding: 1rem 0; }
+  .nav-list li { width: 100%; }
+  .nav-link { display: block; padding: 0.8rem 1.5rem; }
+  .nav-link::after { display: none; }
+  .about-info { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .section { padding: 4.5rem 0; }
+  .timeline { padding-left: 1.5rem; }
+  .timeline-content { margin-left: 1.2rem; }
+  .contact-form { padding: 1.5rem; }
+  .modal-content { padding: 2rem 1.25rem 1.5rem; }
+  .modal-body h2 { font-size: 1.3rem; }
+  .socials a, .contact-socials a, .footer-socials a { width: 38px; height: 38px; font-size: 0.9rem; }
+}
+</style>
+</body>
+</html>
+
+
