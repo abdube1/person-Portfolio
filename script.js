@@ -4,10 +4,10 @@
 const GITHUB_USERNAME = "abdube1"; 
 
 const EMAILJS_CONFIG = {
-  PUBLIC_KEY: "iFf_Eq5To1Qz0df1P",     // ✅ Your Public Key
-  SERVICE_ID: "service_bp0uxfp",       // ✅ Your Service ID
-  TEMPLATE_ID: "template_0kzy9m7",     // ✅ Your Template ID
-  TO_EMAIL: "dubeabas4@gmail.com",     // ✅ Your Email
+  PUBLIC_KEY: "iFf_Eq5To1Qz0df1P",     
+  SERVICE_ID: "service_bp0uxfp",       
+  TEMPLATE_ID: "template_0kzy9m7",     
+  TO_EMAIL: "dubeabas4@gmail.com",     
 };
 
 if (window.emailjs) {
@@ -224,16 +224,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (!isValid) return;
-
-    // Check if EmailJS is configured (this is now successfully bypassed)
-    if (
-      EMAILJS_CONFIG.PUBLIC_KEY === "YOUR_PUBLIC_KEY" ||
-      EMAILJS_CONFIG.SERVICE_ID === "YOUR_SERVICE_ID" ||
-      EMAILJS_CONFIG.TEMPLATE_ID === "YOUR_TEMPLATE_ID"
-    ) {
-      showStatus("error", "Form not configured yet. Add your EmailJS keys in abas.js.", "fa-solid fa-triangle-exclamation");
-      return;
-    }
 
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';

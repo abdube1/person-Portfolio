@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abas Dube - CV</title>
+  <style>
+    /* BASE STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e0e0e0;
+      color: #333;
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    /* A4 PAPER SIZE */
+    .cv-container {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* LEFT SIDEBAR (Dark) */
+    .left-column {
+      width: 35%;
+      background: #1e1e2f;
+      color: #fff;
+      padding: 40px 25px;
+    }
+    
+    /* FIXED IMAGE STYLING */
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid #6c63ff;
+      object-fit: cover; /* This makes sure the image fills the circle perfectly without stretching */
+      object-position: center; /* Centers your face */
+      display: block;
+      margin: 0 auto 25px auto;
+      background: #fff; 
+    }
+
+    .left-column h2 {
+      font-size: 1.1rem;
+      color: #6c63ff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #6c63ff;
+      padding-bottom: 5px;
+    }
+
+    .contact-info p { margin-bottom: 12px; font-size: 0.85rem; display: flex; align-items: center; }
+    .contact-info i { color: #6c63ff; margin-right: 12px; font-size: 1.1rem; width: 20px; text-align: center;}
+
+    /* CLEAN LIST STYLES */
+    .skills-list { list-style: none; padding-left: 0; }
+    .skills-list li { margin-bottom: 8px; font-size: 0.85rem; }
+    .skills-list li::before {
+      content: "•";
+      color: #6c63ff;
+      font-weight: bold;
+      display: inline-block; 
+      width: 1em;
+      margin-left: -1em;
+    }
+    
+    /* RIGHT COLUMN (White) */
+    .right-column {
+      width: 65%;
+      padding: 40px;
+    }
+
+    .header { margin-bottom: 30px; }
+    .header h1 { font-size: 2.5rem; color: #1e1e2f; margin-bottom: 5px; letter-spacing: 1px; }
+    .header h3 { font-size: 1.1rem; color: #6c63ff; font-weight: 600; margin-bottom: 15px; }
+    .header p { font-size: 0.9rem; color: #555; }
+    
+    .section-title {
+      font-size: 1.1rem;
+      color: #1e1e2f;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      margin-top: 30px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+
+    .item { margin-bottom: 20px; }
+    .item h4 { font-size: 1rem; color: #1e1e2f; }
+    .item .subtitle { font-size: 0.85rem; color: #6c63ff; font-weight: 600; margin-bottom: 3px; }
+    .item .date { font-size: 0.8rem; color: #888; margin-bottom: 8px; font-style: italic;}
+    .item p { font-size: 0.85rem; color: #555; }
+
+    /* PRINT SETTINGS */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .cv-container { box-shadow: none; margin: 0; width: 100%; }
+    }
+  </style>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <div class="cv-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <div class="left-column">
+      <!-- I updated this to use your abasf.jpg -->
+      <img src="abasf1.jpg" alt="Abas Dube" class="profile-pic" onerror="this.src='https://ui-avatars.com/api/?name=Abas+Dube&background=6c63ff&color=fff'">
+      
+      <div class="contact-info">
+        <h2>Contact</h2>
+        <p><i class="fa-solid fa-phone"></i> +251 946 071 444</p>
+        <p><i class="fa-solid fa-envelope"></i> dubeabas4@gmail.com</p>
+        <p><i class="fa-solid fa-location-dot"></i> Jimma, Ethiopia</p>
+        <p><i class="fa-brands fa-github"></i> github.com/abdube1</p>
+      </div>
+
+      <div class="skills-list">
+        <h2 style="margin-top: 30px;">Technical Skills</h2>
+        <li>HTML5 & CSS3</li>
+        <li>JavaScript & React</li>
+        <li>Java & Python</li>
+        <li>Git & GitHub</li>
+        <li>MySQL Database</li>
+      </div>
+
+      <!-- ADDED SOFT SKILLS FOR INTERNATIONAL RECRUITERS -->
+      <div class="skills-list">
+        <h2 style="margin-top: 30px;">Soft Skills</h2>
+        <li>Problem Solving</li>
+        <li>Team Collaboration</li>
+        <li>Adaptability</li>
+        <li>Continuous Learning</li>
+      </div>
+
+      <div class="skills-list">
+        <h2 style="margin-top: 30px;">Languages</h2>
+        <li>Amharic (Native)</li>
+        <li>English (Fluent)</li>
+        <li>Afaan Oromo (Conversational)</li>
+      </div>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="right-column">
+      <div class="header">
+        <h1>ABAS DUBE</h1>
+        <h3>Computer Science Student & Front-End Developer</h3>
+        <p>Passionate 3rd-year CS student at Jimma University with a strong foundation in web development and UI/UX design. Focused on writing clean code and building responsive, user-friendly applications.</p>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Education</h3>
+        <div class="item">
+          <h4>BSc in Computer Science</h4>
+          <div class="subtitle">Jimma University</div>
+          <div class="date">2024 - Present (3rd Year)</div>
+          <p>Relevant Courses: Data Structures, Algorithms, Web Technologies, Databases, Operating Systems, OOP.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 class="section-title">Projects</h3>
+        <div class="item">
+          <h4>E-Commerce Web App</h4>
+          <div class="subtitle">React, CSS, API</div>
+          <p>Built a modern shopping cart with search and checkout features. Focused on state management and responsive design.</p>
+        </div>
+        <div class="item">
+          <h4>Library Management System</h4>
+          <div class="subtitle">Java, MySQL</div>
+          <p>Desktop application to manage books, member records, and borrowing history efficiently using OOP principles.</p>
+        </div>
+        <div class="item">
+          <h4>Personal Portfolio</h4>
+          <div class="subtitle">HTML, CSS, JavaScript</div>
+          <p>Designed and developed a fully responsive portfolio site with dark mode and live GitHub API integration.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
